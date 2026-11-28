@@ -93,6 +93,11 @@ class Ayarlar(context: Context) {
             return bugun
         }
 
+    /** Sol üstte (durum çubuğunda) vakte 60 dk kala geri sayım simgesi */
+    var geriSayim: Boolean
+        get() = prefs.getBoolean("geriSayim", true)
+        set(v) = prefs.edit().putBoolean("geriSayim", v).apply()
+
     var acikTema: Boolean
         get() = prefs.getBoolean("acikTema", false)
         set(v) = prefs.edit().putBoolean("acikTema", v).apply()

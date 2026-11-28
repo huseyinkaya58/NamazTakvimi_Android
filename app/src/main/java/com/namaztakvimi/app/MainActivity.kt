@@ -99,7 +99,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Bildirim.kanalOlustur(this)
+        GeriSayim.kanalOlustur(this)
         setContent { Uygulama() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        GeriSayim.guncelle(this)
     }
 }
 
@@ -115,6 +121,7 @@ fun Uygulama() {
 
     var acikTema by remember { mutableStateOf(ayarlar.acikTema) }
     var bildirimAcik by remember { mutableStateOf(ayarlar.bildirim) }
+    var geriSayimAcik by remember { mutableStateOf(ayarlar.geriSayim) }
     var bildirimSesi by remember { mutableStateOf(ayarlar.ses) }
     var ozelSesAd by remember { mutableStateOf(ayarlar.ozelAd) }
     var onceler by remember { mutableStateOf(ayarlar.onceler) }
@@ -144,6 +151,7 @@ fun Uygulama() {
         for (d in listOf(b, b.plusDays(1), gun)) if (VakitServisi.indir(c, d)) degisti = true
         if (degisti) surum++
         Bildirim.planla(c)
+        GeriSayim.guncelle(c)
     }
 
     val izin = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -325,6 +333,23 @@ fun Uygulama() {
                                     bildirimAcik = it
                                     ayarlar.bildirim = it
                                     Bildirim.planla(c)
+                                    if (it && Build.VERSION.SDK_INT >= 33) izin.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+                                },
+                                colors = SwitchDefaults.colors(checkedTrackColor = r.yesil),
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Sol üstte geri sayım", color = r.murekkep, fontSize = 16.sp)
+                                Text("Vakte 60 dk kala saatin yanında kalan dakika", color = r.ikincil, fontSize = 12.sp)
+                            }
+                            Switch(
+                                checked = geriSayimAcik,
+                                onCheckedChange = {
+                                    geriSayimAcik = it
+                                    ayarlar.geriSayim = it
+                                    GeriSayim.guncelle(c)
                                     if (it && Build.VERSION.SDK_INT >= 33) izin.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
                                 },
                                 colors = SwitchDefaults.colors(checkedTrackColor = r.yesil),

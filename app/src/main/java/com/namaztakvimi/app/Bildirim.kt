@@ -221,5 +221,6 @@ class AcilisAlici : BroadcastReceiver() {
     override fun onReceive(c: Context, intent: Intent) {
         Bildirim.kanalOlustur(c)
         Bildirim.planla(c)
+        GeriSayim.guncelle(c)
     }
 }

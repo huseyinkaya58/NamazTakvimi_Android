@@ -34,6 +34,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".GeriSayimAlici"
+            android:exported="false" />
+
+        <receiver
             android:name=".AcilisAlici"
             android:exported="true">
             <intent-filter>
