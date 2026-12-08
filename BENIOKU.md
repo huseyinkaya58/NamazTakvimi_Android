@@ -7,6 +7,7 @@ iPhone sürümüyle aynı tasarım ve özellikler:
 - "Sıradaki vakit" kartı bir sonraki namazın saatini ve kaç dakika kaldığını gösterir.
 - Vakitler internet varsa Diyanet yöntemiyle indirilir, yoksa telefonda hesaplanır. Konum olarak telefonun konumu ya da listeden seçilen şehir kullanılır.
 - Bildirim vakitten seçtiğin sürelerde önce (15, 30, 45 dk ve 1 saat; birden fazlası seçilebilir) ve vakit girince gelir. 3 bildirim sesi var: Tını, Kristal, Uyarı. İstersen telefonun kendi sesini de seçebilirsin. Ayarlar'daki "Telefondan ses seç" ile telefonundaki bir ses dosyasını da kullanabilirsin; dosya sadece telefonda kalır. Telefon yeniden başlatılınca bildirimler kendiliğinden yeniden kurulur.
+- **Vakit bazında bildirim:** Ayarlar'da beş vakit saatleriyle listelenir; bildirim istemediğin vakti düğmesinden kapatabilirsin.
 - **Sol üstte geri sayım:** Vakte 60 dakika kala, durum çubuğunda saatin yanında kalan dakikayı gösteren kalıcı ve sessiz bir simge belirir; her dakika güncellenir, vakit girince kalkar. Ayarlar'dan kapatılabilir.
 - ⚙️ Ayarlar'da bildirimleri açıp kapatabilir, Koyu ve Açık renk modu arasında geçiş yapabilirsin.
 - Android 8.0 ve üstünde çalışır.

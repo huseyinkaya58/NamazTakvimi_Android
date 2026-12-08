@@ -122,6 +122,7 @@ fun Uygulama() {
     var acikTema by remember { mutableStateOf(ayarlar.acikTema) }
     var bildirimAcik by remember { mutableStateOf(ayarlar.bildirim) }
     var geriSayimAcik by remember { mutableStateOf(ayarlar.geriSayim) }
+    var kapaliVakitler by remember { mutableStateOf(ayarlar.kapaliVakitler) }
     var bildirimSesi by remember { mutableStateOf(ayarlar.ses) }
     var ozelSesAd by remember { mutableStateOf(ayarlar.ozelAd) }
     var onceler by remember { mutableStateOf(ayarlar.onceler) }
@@ -337,6 +338,34 @@ fun Uygulama() {
                                 },
                                 colors = SwitchDefaults.colors(checkedTrackColor = r.yesil),
                             )
+                        }
+                        // Vakit bazında bildirim aç/kapa
+                        Spacer(Modifier.height(14.dp))
+                        Text("Vakit bildirimleri", color = r.ikincil, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Bildirim gelmesini istemediğin vakti kapat", color = r.ikincil, fontSize = 12.sp)
+                        Spacer(Modifier.height(4.dp))
+                        val bugunVakit = remember(surum) { VakitServisi.vakitler(c, LocalDate.now()) }
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(r.zemin).padding(horizontal = 12.dp)) {
+                            VAKITLER.forEachIndexed { i, ad ->
+                                val acik = i !in kapaliVakitler
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(ad, color = if (acik) r.murekkep else r.ikincil, fontSize = 16.sp,
+                                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                                    Text(Gun.saat(bugunVakit[i]), color = if (acik) r.altin else r.ikincil, fontSize = 15.sp,
+                                        fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(end = 12.dp))
+                                    Switch(
+                                        checked = acik && bildirimAcik,
+                                        enabled = bildirimAcik,
+                                        onCheckedChange = { yeni ->
+                                            kapaliVakitler = if (yeni) kapaliVakitler - i else kapaliVakitler + i
+                                            ayarlar.kapaliVakitler = kapaliVakitler
+                                            Bildirim.planla(c)
+                                        },
+                                        colors = SwitchDefaults.colors(checkedTrackColor = r.yesil),
+                                    )
+                                }
+                                if (i < 4) HorizontalDivider(color = r.ayirac)
+                            }
                         }
                         Spacer(Modifier.height(12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {

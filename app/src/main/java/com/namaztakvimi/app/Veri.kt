@@ -93,6 +93,11 @@ class Ayarlar(context: Context) {
             return bugun
         }
 
+    /** Bildirimi kapatılan vakitler (0=Sabah … 4=Yatsı) */
+    var kapaliVakitler: Set<Int>
+        get() = (prefs.getString("kapaliVakitler", "") ?: "").split(",").mapNotNull { it.toIntOrNull() }.filter { it in 0..4 }.toSet()
+        set(v) = prefs.edit().putString("kapaliVakitler", v.sorted().joinToString(",")).apply()
+
     /** Sol üstte (durum çubuğunda) vakte 60 dk kala geri sayım simgesi */
     var geriSayim: Boolean
         get() = prefs.getBoolean("geriSayim", true)

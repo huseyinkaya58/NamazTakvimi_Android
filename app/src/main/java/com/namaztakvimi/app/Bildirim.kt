@@ -165,12 +165,14 @@ object Bildirim {
         if (!Ayarlar(c).bildirim) return
 
         val onceler = Ayarlar(c).onceler
+        val kapali = Ayarlar(c).kapaliVakitler
         val simdi = System.currentTimeMillis() + 5_000
         val bugun = LocalDate.now()
         data class Olay(val an: Long, val baslik: String, val metin: String)
         val olaylar = mutableListOf<Olay>()
         for (fark in 0L..1L) {
             VakitServisi.vakitler(c, bugun.plusDays(fark)).forEachIndexed { i, saat ->
+                if (i in kapali) return@forEachIndexed // bu vakit için bildirim kapalı
                 for (once in onceler) {
                     olaylar += Olay(saat - once * 60_000L,
                         "${VAKITLER[i]} vaktine ${sureYazi(once)} kaldı", "Vakit: ${Gun.saat(saat)}")
