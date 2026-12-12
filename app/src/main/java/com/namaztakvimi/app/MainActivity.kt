@@ -132,6 +132,7 @@ fun Uygulama() {
     var tarihSec by remember { mutableStateOf(false) }
     var ayarlarAcik by remember { mutableStateOf(false) }
     var sehirAcik by remember { mutableStateOf(false) }
+    var kibleAcik by remember { mutableStateOf(false) }
 
     val r = if (acikTema) AcikRenk else KoyuRenk
     val bugun = LocalDate.now()
@@ -209,6 +210,9 @@ fun Uygulama() {
                         if (gun == bugun) Text("Bugün", color = r.murekkep, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                         else TextButton(onClick = { git(bugun) }) { Text("Bugün", color = r.turkuaz, fontSize = 17.sp) }
                     }
+                    IconButton(onClick = { kibleAcik = true }) {
+                        PusulaSimgesi(r.turkuaz)
+                    }
                     IconButton(onClick = { tarihSec = true }) {
                         Icon(Icons.Filled.DateRange, "Tarih seç", tint = r.turkuaz)
                     }
@@ -285,6 +289,8 @@ fun Uygulama() {
                     }
                 }
             }
+            // Kıble bulucu (tam ekran)
+            if (kibleAcik) KibleEkrani(r) { kibleAcik = false }
         }
 
         // Tarih seçici (yıl, ay, gün) — günler yeşil/kırmızı kutulu

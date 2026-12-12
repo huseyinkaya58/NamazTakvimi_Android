@@ -123,6 +123,9 @@ object VakitServisi {
         return Pair(p.getFloat("lat", 0f).toDouble(), p.getFloat("lng", 0f).toDouble())
     }
 
+    /** Telefonun en son alınan gerçek konumu (şehir seçiminden bağımsız) */
+    fun telefonKonumu(c: Context): Pair<Double, Double>? = konum(c)
+
     fun konumAdi(c: Context): String = sehirAdi(c) ?: if (konum(c) == null) "İstanbul" else "Konumum"
 
     fun koordinat(c: Context): Pair<Double, Double> {
